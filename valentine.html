@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Valentine’s 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #2b0033, #660033);
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+/* Envelope Container */
+.envelope-wrapper {
+    position: relative;
+    width: 320px;
+    height: 220px;
+    cursor: pointer;
+}
+
+.envelope {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ff4d6d;
+    border-radius: 10px;
+}
+
+.flap {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ff758f;
+    clip-path: polygon(0 0, 100% 0, 50% 60%);
+    transform-origin: top;
+    transition: transform 1s ease;
+    border-radius: 10px;
+}
+
+.letter {
+    position: absolute;
+    width: 90%;
+    height: 90%;
+    background: white;
+    top: 5%;
+    left: 5%;
+    border-radius: 10px;
+    text-align: center;
+    padding: 15px;
+    box-sizing: border-box;
+    transform: translateY(100%);
+    transition: transform 1s ease;
+    overflow-y: auto;
+}
+
+.letter h2 {
+    color: #ff4d6d;
+}
+
+.letter p {
+    color: #333;
+    font-size: 14px;
+}
+
+.photo {
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+/* Open Animation */
+.open .flap {
+    transform: rotateX(180deg);
+}
+
+.open .letter {
+    transform: translateY(0);
+}
+
+/* Floating Hearts */
+.heart {
+    position: absolute;
+    color: #ff99ac;
+    font-size: 20px;
+    animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="envelope-wrapper" onclick="openEnvelope()">
+    <div class="envelope"></div>
+    <div class="flap"></div>
+
+    <div class="letter">
+        <h2>Happy Valentine’s Day My Lovie!💖</h2>
+        <p>
+            Dear Lovie,<br><br>
+            You make ordinary days feel special just by being you.
+            Your smile brings comfort, your laughter makes everything lighter, and your presence feels like home.
+            I’m so thankful for the little moments we share, the conversations that last longer than we expect, and the memories we keep creating together.
+            I wish you could see yourself the way I see you. You are so toughful, intelligent, beautiful, and all those qualities I see in you. 
+            I wish you could see yourself as that whenever you feel insecure.
+            I love you my lovelove!
+            
+        </p>
+
+        <!-- Replace with your photo file -->
+        <img src="photo.png" alt="Our Photo" class="photo">
+
+        <p>Forever yours 💌</p>
+    </div>
+</div>
+
+<script>
+function openEnvelope() {
+    document.querySelector(".envelope-wrapper").classList.toggle("open");
+    burstHearts();
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+}
+
+function burstHearts() {
+    for (let i = 0; i < 25; i++) {
+        setTimeout(createHeart, i * 150);
+    }
+}
+</script>
+
+</body>
+</html>
